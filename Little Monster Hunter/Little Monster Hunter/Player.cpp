@@ -83,7 +83,7 @@ void Player::UpdateAvoidance(float deltaTime)
 	if (isAvoiding)
 	{
 		avoidanceTime += deltaTime;
-		float avoidanceRatio = 1 - (avoidanceTime / avoidanceLength);//‰ñ”ğ‘¬“x‚ÌŠ„‡
+		float avoidanceRatio = fmaxf(0.0f, 1.0f - (avoidanceTime / avoidanceLength));//‰ñ”ğ‘¬“x‚ÌŠ„‡
 		if (avoidanceRatio < 0.0f)
 		{
 			avoidanceRatio = 0.0f;

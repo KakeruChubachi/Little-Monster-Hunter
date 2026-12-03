@@ -47,6 +47,7 @@ private:
 	AnimData walkAnim;//歩行アニメのデータ
 	AnimData sheathAnim;//納刀アニメのデータ
 	AnimData drawWalkAnim;//抜刀歩行アニメのデータ
+	AnimData avoidanceAnim;//回避アニメのデータ
 	int rightHandFrame = -1;//右手のフレーム番号
 
 	/*位置と向き*/
@@ -89,8 +90,8 @@ private:
 	float sheathAnimSpeed = 0.5f;//納刀アニメの進める速さ(1/秒数)(0.5なら全体で2秒)
 	int swordMesh = -1;//MV1SetMeshVisible で、体の方を消して、見た目で確認した
 	bool isDamagedThisAttack = false;//攻撃を受けているか
-	float avoidanceLength = 0.4f;//回避の長さ
-	float avoidanceSpeed = 1000.0f;//回避速度
+	float avoidanceLength = 0.7f;//回避の長さ
+	float avoidanceSpeed = 1000.0f/1.5f;//回避速度
 
 	/*PlayerStatus*/
 	float normalMoveSpeed = 500.0f; // 移動速度
@@ -101,7 +102,7 @@ private:
 	bool isAvoiding = false;//回避中かどうか
 	float avoidanceTime = 0.0f;//回避経過時間
 	VECTOR avoidanceDirection = VGet(0, 0, 0);//回避方向
-	float avoidanceInvincibleTime = 0.2f;//回避中の無敵時間
+	float avoidanceInvincibleTime = avoidanceLength / 2;//回避中の無敵時間
 	bool isInvincible = false;//無敵中かどうか
 };
 

@@ -10,6 +10,7 @@ Player::Player()
 	walkAnim = LoadAnim("Resource/Walking_1.mv1");
 	drawWalkAnim = LoadAnim("Resource/Great_Sword_Walk_3.mv1");
 	sheathAnim = LoadAnim("Resource/Sheath A Great Sword 1.mv1");
+	avoidanceAnim = LoadAnim("Resource/Sprinting Forward Roll.mv1");
 	MV1SetPosition(modelHandle, modelPos);
 
 	/***ç≈èâÇÃÉuÉåÉìÉhó¶Çê›íËÇ∑ÇÈ***/
@@ -30,6 +31,7 @@ Player::~Player()
 	MV1DeleteModel(drawAnim.handle);
 	MV1DeleteModel(drawWalkAnim.handle);
 	MV1DeleteModel(sheathAnim.handle);
+	MV1DeleteModel(avoidanceAnim.handle);
 }
 
 void Player::Update(float deltaTime)
@@ -58,6 +60,8 @@ void Player::Draw()
 	DrawFormatString(10, 30, GetColor(255, 255, 255), "AttackProgress:%.2f", attackProgress);
 	DrawFormatString(10, 70, GetColor(255, 255, 255), "PlayerHp:%d", playerHp);
 	DrawFormatString(10, 90, GetColor(255, 255, 255), "isInvincible:%d", isInvincible);
+	DrawFormatString(10, 110, GetColor(255, 255, 255), "AvoidanceAttach:%d", avoidanceAnim.attach);
+	DrawFormatString(10, 130, GetColor(255, 255, 255), "AvoidanceAnimTime:%.2f", avoidanceAnim.totalTime);
 }
 
 void Player::TakeDamage(int damage)
@@ -84,6 +88,8 @@ void Player::UpdateAvoidance(float deltaTime)
 		isAvoiding = true;
 		avoidanceTime = 0.0f;
 		avoidanceDirection = VGet(sinf(yRadius), 0, cosf(yRadius));
+		MV1SetAttachAnimBlendRate(modelHandle, avoidanceAnim.attach, 1.0f);
+		MV1SetAttachAnimBlendRate(modelHandle, GetWalkType().attach, 0.0f);
 	}
 	if (isAvoiding)
 	{
@@ -92,10 +98,14 @@ void Player::UpdateAvoidance(float deltaTime)
 		float avoidanceRatio = fmaxf(0.0f, 1.0f - (avoidanceTime / avoidanceLength));//âÒîë¨ìxÇÃäÑçá
 		modelPos = VAdd(modelPos ,VScale(avoidanceDirection, avoidanceSpeed * avoidanceRatio * deltaTime));
 		MV1SetPosition(modelHandle, modelPos);
+		float avoidanceSwordTime = (avoidanceTime / avoidanceLength) * avoidanceAnim.totalTime;
+		MV1SetAttachAnimTime(modelHandle, avoidanceAnim.attach, avoidanceSwordTime);
 		if (avoidanceLength <= avoidanceTime)
 		{
 			isAvoiding = false;
 			isInvincible = false;
+			MV1SetAttachAnimBlendRate(modelHandle, avoidanceAnim.attach, 0.0f);
+			MV1SetAttachAnimBlendRate(modelHandle, GetWalkType().attach, 1.0f);
 		}
 	}
 	avoidanceNotPressed = !CheckHitKey(KEY_INPUT_LSHIFT);

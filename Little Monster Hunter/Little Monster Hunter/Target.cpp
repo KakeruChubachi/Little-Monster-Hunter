@@ -2,6 +2,7 @@
 
 void Target::Draw(bool attack)
 {
+	float stateProgress = stateTime / attackStartTime; // 攻撃状態の進行度
 	int color = GetColor(255, 0, 0); // 通常時の色
 	switch (attackState)
 	{
@@ -9,7 +10,7 @@ void Target::Draw(bool attack)
 		color = GetColor(255, 0, 0); // 通常時の色
 		break;
 	case TargetAttackState::SetUp:
-		color = GetColor(0, 0, 255); // 青色
+		color = GetColor(stateProgress * 255, stateProgress * 165, (1 - stateProgress) * 255); // 青色
 		break;
 	case TargetAttackState::Attacking:
 		color = GetColor(255, 165, 0); // 橙色	
@@ -58,7 +59,7 @@ void Target::Update(float deltaTime, VECTOR playerPos)
 	{
 
 		stateTime += deltaTime;
-		if(stateTime >= attackDuration)
+		if(stateTime >= appearanceChangeTime)
 		{
 			attackState = TargetAttackState::Moving;
 			stateTime = 0.0f; // 攻撃時間をリセット

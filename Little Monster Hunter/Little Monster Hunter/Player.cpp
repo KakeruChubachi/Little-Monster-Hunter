@@ -57,10 +57,15 @@ void Player::Draw()
 	}
 	DrawFormatString(10, 30, GetColor(255, 255, 255), "AttackProgress:%.2f", attackProgress);
 	DrawFormatString(10, 70, GetColor(255, 255, 255), "PlayerHp:%d", playerHp);
+	DrawFormatString(10, 90, GetColor(255, 255, 255), "isInvincible:%d", isInvincible);
 }
 
 void Player::TakeDamage(int damage)
 {
+	if (isInvincible)
+	{
+		return;
+	}
 	if (!isDamagedThisAttack)
 	{
 		playerHp -= damage;
@@ -83,16 +88,14 @@ void Player::UpdateAvoidance(float deltaTime)
 	if (isAvoiding)
 	{
 		avoidanceTime += deltaTime;
+		isInvincible = (avoidanceTime <= avoidanceInvincibleTime);
 		float avoidanceRatio = fmaxf(0.0f, 1.0f - (avoidanceTime / avoidanceLength));//‰ñ”ð‘¬“x‚ÌŠ„‡
-		if (avoidanceRatio < 0.0f)
-		{
-			avoidanceRatio = 0.0f;
-		}
 		modelPos = VAdd(modelPos ,VScale(avoidanceDirection, avoidanceSpeed * avoidanceRatio * deltaTime));
 		MV1SetPosition(modelHandle, modelPos);
 		if (avoidanceLength <= avoidanceTime)
 		{
 			isAvoiding = false;
+			isInvincible = false;
 		}
 	}
 	avoidanceNotPressed = !CheckHitKey(KEY_INPUT_LSHIFT);

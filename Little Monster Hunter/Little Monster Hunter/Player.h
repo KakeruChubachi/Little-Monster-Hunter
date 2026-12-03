@@ -89,7 +89,7 @@ private:
 	float sheathAnimSpeed = 0.5f;//納刀アニメの進める速さ(1/秒数)(0.5なら全体で2秒)
 	int swordMesh = -1;//MV1SetMeshVisible で、体の方を消して、見た目で確認した
 	bool isDamagedThisAttack = false;//攻撃を受けているか
-	float avoidanceLength = 0.2f;//回避の長さ
+	float avoidanceLength = 0.4f;//回避の長さ
 	float avoidanceSpeed = 1000.0f;//回避速度
 
 	/*PlayerStatus*/
@@ -100,6 +100,8 @@ private:
 	//回避の状態
 	bool isAvoiding = false;//回避中かどうか
 	float avoidanceTime = 0.0f;//回避経過時間
-	VECTOR avoidanceDirection = VGet(0, 0, 0);
+	VECTOR avoidanceDirection = VGet(0, 0, 0);//回避方向
+	float avoidanceInvincibleTime = 0.2f;//回避中の無敵時間
+	bool isInvincible = false;//無敵中かどうか
 };
 

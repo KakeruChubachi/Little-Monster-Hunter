@@ -20,6 +20,7 @@ public:
 	bool IsDead() const { return targetHp <= 0; } // ターゲットが死んでいるかどうかを取得する関数
 	void ResetHitFlag() { isHitThisAttack = false; } // ヒットフラグをリセットする関数
 	void TargetHpDraw() const { DrawFormatString(10, 50, GetColor(255, 255, 255), "Target HP: %.1f", targetHp); } // ターゲットのHPを描画する関数
+	bool IsAttackActive() const { return attackState == TargetAttackState::Attacking && stateTime <= attackDuration; } // 攻撃判定が有効かどうかを取得する関数
 private:
 	VECTOR targetPos = VGet(0, 50, 100); // ターゲットの位置
 	float targetRadius = 50.0f; // ターゲットの半径
@@ -30,7 +31,8 @@ private:
 	float stopDistance = 80.0f; // プレイヤーとの距離
 	TargetAttackState attackState = TargetAttackState::Moving; // ターゲットの攻撃状態
 	float stateTime = 0.0f; // 攻撃準備の時間
-	float attackStartTime = 0.5f; // 攻撃開始までの時間
-	float attackDuration = 0.5f; // 攻撃の持続時間
+	float attackStartTime = 1.0f; // 攻撃開始までの時間
+	float attackDuration = 0.1f; // 判定が有効な時間
+	float appearanceChangeTime = 0.5f; // 見た目の持続時間
 };
 

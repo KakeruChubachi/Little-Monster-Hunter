@@ -69,7 +69,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 				target.ResetHitFlag();
 			}
 			target.Update(deltaTime, playerPos);
-			if (target.TargetIsAttacking())
+			if (target.IsAttackActive())
 			{
 				VECTOR attackDirection = VSub(target.GetPos(), playerPos);
 				attackDirection.y = 0;

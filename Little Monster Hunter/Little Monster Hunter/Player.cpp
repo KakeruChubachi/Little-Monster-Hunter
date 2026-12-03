@@ -149,7 +149,7 @@ void Player::Move(VECTOR move,float deltaTime)
 
 void Player::Attack(float deltaTime)
 {
-	if (CheckHitKey(KEY_INPUT_SPACE) && !isAttacking && attackKeyNotPressed && !isDrawing && isDrawn && !isSheathing)
+	if (CheckHitKey(KEY_INPUT_SPACE) && !isAttacking && attackKeyNotPressed && !isDrawing && isDrawn && !isSheathing && !isAvoiding)
 	{
 		isAttacking = true;
 		MV1SetAttachAnimBlendRate(modelHandle, attackAnim.attach, 1.0f);
@@ -195,7 +195,7 @@ AnimData Player::LoadAnim(const char* path)
 
 void Player::UpdateDraw(float deltaTime)
 {
-	if (CheckHitKey(KEY_INPUT_R) && !isDrawing && drawKeyNotPressed && !isAttacking && !isDrawn && !isSheathing)
+	if (CheckHitKey(KEY_INPUT_R) && !isDrawing && drawKeyNotPressed && !isAttacking && !isDrawn && !isSheathing && !isAvoiding)
 	{
 		isDrawing = true;
 		MV1SetMeshVisible(modelHandle, swordMesh, TRUE);
@@ -222,7 +222,7 @@ void Player::UpdateDraw(float deltaTime)
 
 void Player::UpdateSheath(float deltaTime)
 {
-	if (CheckHitKey(KEY_INPUT_F) && !isSheathing && sheathKeyNotPressed && !isAttacking && isDrawn && !isDrawing && !isAttacking)
+	if (CheckHitKey(KEY_INPUT_F) && !isSheathing && sheathKeyNotPressed && !isAttacking && isDrawn && !isDrawing && !isAttacking && !isAvoiding)
 	{
 		isSheathing = true;
 		sheathProgress = 0.0f;

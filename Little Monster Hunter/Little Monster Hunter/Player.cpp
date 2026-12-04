@@ -58,7 +58,9 @@ void Player::Draw()
 		DrawCapsule3D(judgePos, bladeTip,capsuleRadius, 16, GetColor(0, 255, 255), GetColor(255, 255, 255), FALSE);
 	}
 	DrawFormatString(10, 30, GetColor(255, 255, 255), "AttackProgress:%.2f", attackProgress);
-	DrawFormatString(10, 70, GetColor(255, 255, 255), "PlayerHp:%d", playerHp);
+	DrawBox(7, 87, 13 + playerMaxHp * 2, 113, GetColor(255, 255, 255), TRUE);
+	DrawBox(10, 90, 10 + playerMaxHp * 2, 110, GetColor(100, 100, 100), TRUE);
+	DrawBox(10, 90, 10 + playerHp * 2, 110, GetColor(0, 255, 0), TRUE);
 }
 
 void Player::TakeDamage(int damage)
@@ -80,7 +82,7 @@ void Player::TakeDamage(int damage)
 
 void Player::Reset()
 {
-	playerHp = 100;
+	playerHp = playerMaxHp;
 	isDamagedThisAttack = false;
 	isInvincible = false;
 	isAttacking = false;

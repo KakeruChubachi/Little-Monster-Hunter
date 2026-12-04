@@ -98,6 +98,7 @@ private:
 	float normalMoveSpeed = 500.0f; // 移動速度
 	float drawMoveSpeed = 250.0f;//抜刀時の移動速度
 	int playerHp = 100;//プレイヤーの体力
+	int playerMaxHp = 100;//プレイヤーの最大体力
 	
 	//回避の状態
 	bool isAvoiding = false;//回避中かどうか

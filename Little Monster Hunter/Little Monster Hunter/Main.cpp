@@ -39,7 +39,6 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 	bool attackHit = false;
 	bool returnNotKeyPressed = true;
 	bool returnNowKeyPressed = false;
-	int Counter = 0;
 
 	// ÉÅÉCÉìÉãÅ[Év
 	while (ProcessMessage() == 0)
@@ -49,7 +48,6 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		{		
 			if(returnNotKeyPressed && returnNowKeyPressed)
 			{
-				Counter++;
 				gameState = GameState::Battle;
 			}
 		}
@@ -92,7 +90,6 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 				{
 					player.TakeDamage(30);
 				}
-				DrawString(10, 150, "Attacking", GetColor(255, 255, 255));
 			}
 			else
 			{
@@ -136,9 +133,6 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 			DrawString(325, 10, "Little Monster Hunter", GetColor(255, 255, 255));
 			DrawString(325, 30, "Press Enter to Start", GetColor(255, 255, 255));
 		}
-		DrawFormatString(325, 50, GetColor(255, 255, 255), "game state: %d", (int)gameState);
-		DrawFormatString(325, 70, GetColor(255, 255, 255), "return not pressed: %d", returnNotKeyPressed);
-		DrawFormatString(325, 90, GetColor(255, 255, 255), "Counter: %d", Counter);
 		target.Draw(attackHit);
 		target.TargetHpDraw();
 		player.Draw();

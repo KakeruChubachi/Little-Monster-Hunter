@@ -59,9 +59,6 @@ void Player::Draw()
 	}
 	DrawFormatString(10, 30, GetColor(255, 255, 255), "AttackProgress:%.2f", attackProgress);
 	DrawFormatString(10, 70, GetColor(255, 255, 255), "PlayerHp:%d", playerHp);
-	DrawFormatString(10, 90, GetColor(255, 255, 255), "isInvincible:%d", isInvincible);
-	DrawFormatString(10, 110, GetColor(255, 255, 255), "AvoidanceAttach:%d", avoidanceAnim.attach);
-	DrawFormatString(10, 130, GetColor(255, 255, 255), "AvoidanceAnimTime:%.2f", avoidanceAnim.totalTime);
 }
 
 void Player::TakeDamage(int damage)

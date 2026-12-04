@@ -81,6 +81,34 @@ void Player::TakeDamage(int damage)
 	}
 }
 
+void Player::Reset()
+{
+	playerHp = 100;
+	isDamagedThisAttack = false;
+	isInvincible = false;
+	isAttacking = false;
+	attackProgress = 0.0f;
+	isDrawing = false;
+	drawProgress = 0.0f;
+	isDrawn = false;
+	isSheathing = false;
+	sheathProgress = 0.0f;
+	isAvoiding = false;
+	avoidanceTime = 0.0f;
+	avoidanceDirection = VGet(0, 0, 0);
+	modelPos = VGet(0, 0, 0);
+	yRadius = 0.0f;
+	walkTime = 0.0f;
+	MV1SetPosition(modelHandle, modelPos);
+	MV1SetAttachAnimBlendRate(modelHandle, walkAnim.attach, 1.0f);
+	MV1SetAttachAnimBlendRate(modelHandle, attackAnim.attach, 0.0f);
+	MV1SetAttachAnimBlendRate(modelHandle, drawAnim.attach, 0.0f);
+	MV1SetAttachAnimBlendRate(modelHandle, drawWalkAnim.attach, 0.0f);
+	MV1SetAttachAnimBlendRate(modelHandle, sheathAnim.attach, 0.0f);
+	MV1SetAttachAnimBlendRate(modelHandle, avoidanceAnim.attach, 0.0f);
+	MV1SetMeshVisible(modelHandle, swordMesh, FALSE);
+}
+
 void Player::UpdateAvoidance(float deltaTime)
 {
 	if (CheckHitKey(KEY_INPUT_LSHIFT) && !isAttacking && !isDrawing && !isSheathing && !isAvoiding && avoidanceNotPressed)

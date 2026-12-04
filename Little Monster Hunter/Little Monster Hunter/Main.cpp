@@ -8,7 +8,8 @@ enum class GameState
 {
 	Battle,
 	Win,
-	Lose
+	Lose,
+	Title
 };
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 {
@@ -32,14 +33,26 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 	LONGLONG nowTime = GetNowHiPerformanceCount(); // 現在の時間
 	float hitStopTime = 0.0f;//攻撃がヒットしたときに止める時間
 	bool isBeforeHit = false;//前フレームでヒットしていたかどうか
-	GameState gameState = GameState::Battle;
+	GameState gameState = GameState::Title;
 	bool hitCheck = false;
 	bool attack = false;
 	bool attackHit = false;
+	bool returnNotKeyPressed = true;
+	bool returnNowKeyPressed = false;
+	int Counter = 0;
 
 	// メインループ
 	while (ProcessMessage() == 0)
 	{
+		returnNowKeyPressed = CheckHitKey(KEY_INPUT_RETURN);
+		if(gameState == GameState::Title)
+		{		
+			if(returnNotKeyPressed && returnNowKeyPressed)
+			{
+				Counter++;
+				gameState = GameState::Battle;
+			}
+		}
 		nowTime = GetNowHiPerformanceCount();
 		float deltaTime = (nowTime - frontFrameTime) / 1000000.0f; // 前フレームからの経過時間
 		frontFrameTime = nowTime;
@@ -94,6 +107,15 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		{
 			gameState = GameState::Lose;
 		}
+		if(gameState == GameState::Win || gameState == GameState::Lose)
+		{
+			if(returnNotKeyPressed && returnNowKeyPressed)
+			{
+				gameState = GameState::Title;
+				target = Target();
+				player.Reset();
+			}
+		}
 		
 		cameraPoint = playerPos;
 		cameraPos = VAdd(playerPos, offset);
@@ -109,11 +131,20 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		{
 			DrawString(325, 10, "You Lose", GetColor(255, 0, 0));
 		}
+		if(gameState == GameState::Title)
+		{
+			DrawString(325, 10, "Little Monster Hunter", GetColor(255, 255, 255));
+			DrawString(325, 30, "Press Enter to Start", GetColor(255, 255, 255));
+		}
+		DrawFormatString(325, 50, GetColor(255, 255, 255), "game state: %d", (int)gameState);
+		DrawFormatString(325, 70, GetColor(255, 255, 255), "return not pressed: %d", returnNotKeyPressed);
+		DrawFormatString(325, 90, GetColor(255, 255, 255), "Counter: %d", Counter);
 		target.Draw(attackHit);
 		target.TargetHpDraw();
 		player.Draw();
 		ScreenFlip();
 		isBeforeHit = attackHit;
+		returnNotKeyPressed = !returnNowKeyPressed;
 	}
 	DxLib_End();
 	return 0;

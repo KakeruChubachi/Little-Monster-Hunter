@@ -26,6 +26,7 @@ public:
 	void TakeDamage(int damage);
 	void PlayerResetHit() { isDamagedThisAttack = false; }
 	bool IsDead() const { return playerHp <= 0; }
+	void Reset();
 private:
 	/*ŠÖ”*/
 	void Move(VECTOR move, float deltaTime);

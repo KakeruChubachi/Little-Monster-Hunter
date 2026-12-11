@@ -29,6 +29,7 @@ void Target::Draw(bool attack)
 
 void Target::DrawHpBar()
 {
+	VECTOR targetOverHeadPos = VAdd(targetPos, VGet(0, 100, 0)); // ターゲットの頭上の位置
 	VECTOR targetHpBarPos = ConvWorldPosToScreenPos(targetOverHeadPos);
 	int BarLength = targetMaxHp * 0.5 + 6;
 	DrawBox(targetHpBarPos.x - BarLength/2, targetHpBarPos.y, targetHpBarPos.x - BarLength / 2 + BarLength, targetHpBarPos.y + 16, GetColor(255, 255, 255), TRUE);

@@ -36,6 +36,6 @@ private:
 	float attackStartTime = 1.0f; // 攻撃開始までの時間
 	float attackDuration = 0.1f; // 判定が有効な時間
 	float appearanceChangeTime = 0.5f; // 見た目の持続時間
-	VECTOR targetOverHeadPos = VAdd(targetPos, VGet(0, 50, 0)); // ターゲットの頭上の位置
+	
 };
 

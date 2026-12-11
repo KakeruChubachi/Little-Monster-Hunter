@@ -14,6 +14,7 @@ enum class GameState
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 {
 	DxLib_Init();
+	SetBackgroundColor(30, 128, 128);
 
 	// 3Dï`âÊÇÃê›íË
 	SetUseZBuffer3D(TRUE);

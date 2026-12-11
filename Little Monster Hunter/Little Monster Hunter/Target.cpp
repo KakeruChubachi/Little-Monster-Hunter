@@ -24,6 +24,16 @@ void Target::Draw(bool attack)
 		color = attackColor; // çUåÇéûÇÃêFÇ…ïœçX
 	}
 	DrawSphere3D(targetPos, targetRadius, 16, color, GetColor(255, 255, 255), TRUE);
+    
+}
+
+void Target::DrawHpBar()
+{
+	VECTOR targetHpBarPos = ConvWorldPosToScreenPos(targetOverHeadPos);
+	int BarLength = targetMaxHp * 0.5 + 6;
+	DrawBox(targetHpBarPos.x - BarLength/2, targetHpBarPos.y, targetHpBarPos.x - BarLength / 2 + BarLength, targetHpBarPos.y + 16, GetColor(255, 255, 255), TRUE);
+	DrawBox(targetHpBarPos.x - BarLength/2 + 3, targetHpBarPos.y + 3, targetHpBarPos.x - BarLength / 2 + BarLength - 3, targetHpBarPos.y + 13, GetColor(100, 100, 100), TRUE);
+	DrawBox(targetHpBarPos.x - BarLength/2 + 3, targetHpBarPos.y + 3, targetHpBarPos.x - BarLength / 2 + 3 + targetHp * 0.5, targetHpBarPos.y + 13, GetColor(255, 0, 0), TRUE);
 }
 
 void Target::Update(float deltaTime, VECTOR playerPos)

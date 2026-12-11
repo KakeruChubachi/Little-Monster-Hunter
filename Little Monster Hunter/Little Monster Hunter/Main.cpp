@@ -136,6 +136,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		target.Draw(attackHit);
 		target.TargetHpDraw();
 		player.Draw();
+		target.DrawHpBar();
 		ScreenFlip();
 		isBeforeHit = attackHit;
 		returnNotKeyPressed = !returnNowKeyPressed;

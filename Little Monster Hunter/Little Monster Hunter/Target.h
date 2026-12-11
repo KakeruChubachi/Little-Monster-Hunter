@@ -11,6 +11,8 @@ enum class TargetAttackState
 class Target
 {
 public:
+	Target();
+	~Target();
 	void Draw(bool attackHit);
 	void Update(float deltaTime, VECTOR playerPos);
 	bool TargetIsAttacking() const { return attackState == TargetAttackState::Attacking; }
@@ -23,6 +25,7 @@ public:
 	bool IsAttackActive() const { return attackState == TargetAttackState::Attacking && stateTime <= attackDuration; } // 攻撃判定が有効かどうかを取得する関数
 	void DrawHpBar();
 private:
+	int targetModelHandle = -1; // ターゲットのモデルハンドル
 	VECTOR targetPos = VGet(0, 50, 100); // ターゲットの位置
 	float targetRadius = 50.0f; // ターゲットの半径
 	float targetHp = 100.0f; // ターゲットの体力

@@ -24,6 +24,7 @@ public:
 	void TargetHpDraw() const { DrawFormatString(10, 50, GetColor(255, 255, 255), "Target HP: %.1f", targetHp); } // ターゲットのHPを描画する関数
 	bool IsAttackActive() const { return attackState == TargetAttackState::Attacking && stateTime <= attackDuration; } // 攻撃判定が有効かどうかを取得する関数
 	void DrawHpBar();
+	void Reset();
 private:
 	int targetModelHandle = -1; // ターゲットのモデルハンドル
 	VECTOR targetPos = VGet(0, 50, 100); // ターゲットの位置

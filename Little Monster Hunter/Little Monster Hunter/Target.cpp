@@ -12,8 +12,9 @@ Target::~Target()
 
 void Target::Draw(bool attack)
 {
-	targetPos.y = 0.0f; // ターゲットの高さを固定
-	MV1SetPosition(targetModelHandle, targetPos); // モデルの位置を更新
+	VECTOR targetModelPos = targetPos;
+	targetModelPos.y = 0; // モデルの位置を地面に合わせる
+	MV1SetPosition(targetModelHandle, targetModelPos); // モデルの位置を更新
 	MV1DrawModel(targetModelHandle);
 	float stateProgress = stateTime / attackStartTime; // 攻撃状態の進行度
 	int color = GetColor(255, 0, 0); // 通常時の色
@@ -105,4 +106,14 @@ void Target::TakeDamage(float damage)
 		}
 		isHitThisAttack = true; // ヒットフラグを立てる
 	}
+}
+
+void Target::Reset()
+{
+	targetPos = VGet(0, 50, 100); // ターゲットの位置を初期位置にリセット
+	targetHp = targetMaxHp; // HPを最大値にリセット
+	isHitThisAttack = false; // ヒットフラグをリセット
+	moveDirection = VGet(0, 0, 0); // 移動方向をリセット
+	attackState = TargetAttackState::Moving; // 攻撃状態を移動にリセット
+	stateTime = 0.0f; // 状態時間をリセット
 }

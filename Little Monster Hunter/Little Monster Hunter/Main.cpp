@@ -110,7 +110,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 			if(returnNotKeyPressed && returnNowKeyPressed)
 			{
 				gameState = GameState::Title;
-				target = Target();
+				target.Reset();
 				player.Reset();
 			}
 		}

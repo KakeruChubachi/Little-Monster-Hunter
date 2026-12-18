@@ -28,8 +28,8 @@ public:
 	void ApplyRotation(float deltaTime, VECTOR playerPos);
 private:
 	int targetModelHandle = -1; // ターゲットのモデルハンドル
-	VECTOR targetPos = VGet(0, 50, 100); // ターゲットの位置
-	float targetRadius = 50.0f; // ターゲットの半径
+	VECTOR targetPos = VGet(0, 80, 100); // ターゲットの位置
+	float targetRadius = 100.0f; // ターゲットの半径
 	float targetHp = 100.0f; // ターゲットの体力
 	float targetMaxHp = 100.0f; // ターゲットの最大体力
 	bool isHitThisAttack = false; // 今回の攻撃でヒットしたかどうか
@@ -42,6 +42,7 @@ private:
 	float attackDuration = 0.1f; // 判定が有効な時間
 	float appearanceChangeTime = 0.5f; // 見た目の持続時間
 	float yawAngle = 0.0f; // ターゲットの回転角度
+	COLOR_F targetColor; // ターゲットの色
 	
 };
 

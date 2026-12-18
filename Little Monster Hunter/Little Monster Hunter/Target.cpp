@@ -4,6 +4,7 @@
 Target::Target()
 {
 	targetModelHandle = MV1LoadModel("Resource/Mutant.mv1");
+	targetColor = MV1GetMaterialDifColor(targetModelHandle, 0);
 }
 
 Target::~Target()
@@ -16,35 +17,33 @@ void Target::Draw(bool attack)
 	VECTOR targetModelPos = targetPos;
 	targetModelPos.y = 0; // モデルの位置を地面に合わせる
 	MV1SetPosition(targetModelHandle, targetModelPos); // モデルの位置を更新
-	MV1DrawModel(targetModelHandle);
 	float stateProgress = stateTime / attackStartTime; // 攻撃状態の進行度
-	int color = GetColor(255, 0, 0); // 通常時の色
+	COLOR_F currentColor = targetColor; // デフォルトの色を設定
 	switch (attackState)
 	{
 	case TargetAttackState::Moving:
-		color = GetColor(255, 0, 0); // 通常時の色
+		currentColor; // 通常時の色
 		break;
 	case TargetAttackState::SetUp:
-		color = GetColor(stateProgress * 255, stateProgress * 165, (1 - stateProgress) * 255); // 青色
+		currentColor = GetColorF(stateProgress, stateProgress * 0.65f, 1 - stateProgress,1.0f); // 青色
 		break;
 	case TargetAttackState::Attacking:
-		color = GetColor(255, 165, 0); // 橙色	
+		currentColor = GetColorF(1.0f, 0.65f, 0.0f,1.0f); // 橙色	
 		break;
 	default:
 		break;
 	}
-	int attackColor = GetColor(255, 255, 0); // 攻撃時の色
 	if (attack)
 	{
-		color = attackColor; // 攻撃時の色に変更
+		currentColor = GetColorF(1.0f, 1.0f, 0.0f,1.0f); // 攻撃時の色に変更
 	}
-	DrawSphere3D(targetPos, targetRadius, 16, color, GetColor(255, 255, 255), TRUE);
-    
+	MV1SetMaterialDifColor(targetModelHandle, 0, currentColor); // モデルの色を更新
+	MV1DrawModel(targetModelHandle);
 }
 
 void Target::DrawHpBar()
 {
-	VECTOR targetOverHeadPos = VAdd(targetPos, VGet(0, 100, 0)); // ターゲットの頭上の位置
+	VECTOR targetOverHeadPos = VAdd(targetPos, VGet(0, 140, 0)); // ターゲットの頭上の位置
 	VECTOR targetHpBarPos = ConvWorldPosToScreenPos(targetOverHeadPos);
 	int BarLength = targetMaxHp * 0.5f + 6;
 	DrawBox(targetHpBarPos.x - BarLength/2, targetHpBarPos.y, targetHpBarPos.x - BarLength / 2 + BarLength, targetHpBarPos.y + 16, GetColor(255, 255, 255), TRUE);
@@ -115,7 +114,7 @@ void Target::TakeDamage(float damage)
 
 void Target::Reset()
 {
-	targetPos = VGet(0, 50, 100); // ターゲットの位置を初期位置にリセット
+	targetPos = VGet(0, 80, 100); // ターゲットの位置を初期位置にリセット
 	targetHp = targetMaxHp; // HPを最大値にリセット
 	isHitThisAttack = false; // ヒットフラグをリセット
 	moveDirection = VGet(0, 0, 0); // 移動方向をリセット

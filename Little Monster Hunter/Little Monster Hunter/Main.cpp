@@ -68,8 +68,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		{
 			player.Update(deltaTime);
 			playerPos = player.GetPos();
-			hitCheck = HitCheck_Sphere_Capsule(target.GetPos(), target.GetRadius(), player.GetJudgePos(), player.GetWorldBladeTipPos(), player.GetCapsuleRad());
-			attack = player.IsAttacking();
+			hitCheck = HitCheck_Capsule_Capsule(target.GetCapsuleTopPos(), target.GetCapsuleBottomPos(), target.GetCapsuleRadius(), player.GetJudgePos(), player.GetWorldBladeTipPos(), player.GetCapsuleRad());			attack = player.IsAttacking();
 			attackHit = player.IshitActive() && hitCheck;
 			if (attackHit && !isBeforeHit)
 			{

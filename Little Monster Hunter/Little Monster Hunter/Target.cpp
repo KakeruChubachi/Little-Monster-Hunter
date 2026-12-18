@@ -39,6 +39,7 @@ void Target::Draw(bool attack)
 	}
 	MV1SetMaterialDifColor(targetModelHandle, 0, currentColor); // モデルの色を更新
 	MV1DrawModel(targetModelHandle);
+	DrawCapsule3D(GetCapsuleTopPos(), GetCapsuleBottomPos(), capsuleRadius, 16, GetColor(0, 255, 255), GetColor(255, 255, 255), FALSE);
 }
 
 void Target::DrawHpBar()

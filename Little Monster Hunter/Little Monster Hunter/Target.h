@@ -26,10 +26,14 @@ public:
 	void DrawHpBar();
 	void Reset();
 	void ApplyRotation(float deltaTime, VECTOR playerPos);
+	float GetCapsuleRadius()const { return capsuleRadius; };
+	VECTOR GetCapsuleTopPos() const { return VAdd(targetPos, VGet(0, capsuleRadius, 0)); };
+	VECTOR GetCapsuleBottomPos() const { return VAdd(targetPos, VGet(0, -capsuleRadius, 0)); }
 private:
 	int targetModelHandle = -1; // ターゲットのモデルハンドル
 	VECTOR targetPos = VGet(0, 80, 100); // ターゲットの位置
 	float targetRadius = 100.0f; // ターゲットの半径
+	float capsuleRadius = 50.0f; // カプセルの半径
 	float targetHp = 100.0f; // ターゲットの体力
 	float targetMaxHp = 100.0f; // ターゲットの最大体力
 	bool isHitThisAttack = false; // 今回の攻撃でヒットしたかどうか

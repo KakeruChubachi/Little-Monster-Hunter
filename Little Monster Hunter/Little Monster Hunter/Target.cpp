@@ -1,4 +1,5 @@
 #include "Target.h"
+#include <math.h>
 
 Target::Target()
 {
@@ -65,34 +66,38 @@ void Target::Update(float deltaTime, VECTOR playerPos)
 			attackState = TargetAttackState::SetUp;
 			break;
 		}
+
 		moveDirection = VNorm(moveDirection); // 正規化して単位ベクトルにする
 		VECTOR moveStep = VScale(moveDirection, moveSpeed * deltaTime); // 移動量を計算
 		targetPos = VAdd(targetPos, moveStep); // ターゲットの位置を更新
 		break;
 	}
-	case TargetAttackState::SetUp:
-	{
-		stateTime += deltaTime;
-		if (stateTime >= attackStartTime)
+		case TargetAttackState::SetUp:
 		{
-			attackState = TargetAttackState::Attacking;
+			stateTime += deltaTime;
+			if (stateTime >= attackStartTime)
+			{
+				attackState = TargetAttackState::Attacking;
 			stateTime = 0.0f; // 攻撃準備時間をリセット
+			}
+		
+			break;
 		}
-		break;
-	}
-	case TargetAttackState::Attacking:
-	{
-
-		stateTime += deltaTime;
-		if(stateTime >= appearanceChangeTime)
+		case TargetAttackState::Attacking:
 		{
-			attackState = TargetAttackState::Moving;
-			stateTime = 0.0f; // 攻撃時間をリセット
-		}
-		break;
 
+			stateTime += deltaTime;
+			if (stateTime >= appearanceChangeTime)
+			{
+				attackState = TargetAttackState::Moving;
+				stateTime = 0.0f; // 攻撃時間をリセット
+			}
+		
+			break;
+
+		}
 	}
-	}
+	ApplyRotation(deltaTime, playerPos); // ターゲットの回転を更新
 }
 
 void Target::TakeDamage(float damage)
@@ -116,4 +121,35 @@ void Target::Reset()
 	moveDirection = VGet(0, 0, 0); // 移動方向をリセット
 	attackState = TargetAttackState::Moving; // 攻撃状態を移動にリセット
 	stateTime = 0.0f; // 状態時間をリセット
+	yawAngle = 0.0f; // 回転角度をリセット
+}
+
+void Target::ApplyRotation(float deltaTime, VECTOR playerPos)
+{
+	VECTOR targetToPlayer = VSub(playerPos, targetPos); // ターゲットからプレイヤーへのベクトルを計算
+	targetToPlayer.y = 0; // y方向の回転を無効化
+	float targetYaw = atan2f(targetToPlayer.x, targetToPlayer.z); // ターゲットの向きを計算
+	float rotationSpeed = 5.0f; // 回転速度を設定
+	// 現在の角度と目標の角度の差を計算
+	float angleDifference = targetYaw - yawAngle;
+	// 角度差が180度を超える場合、反対方向に回転するように調整
+	if (angleDifference > DX_PI_F)
+	{
+		angleDifference -= DX_PI_F * 2.0f;
+	}
+	else if (angleDifference < -DX_PI_F)
+	{
+		angleDifference += DX_PI_F * 2.0f;
+	}
+	// 回転速度に基づいて角度を更新
+	yawAngle += angleDifference * rotationSpeed * deltaTime;
+	if(yawAngle > DX_PI_F)
+	{
+		yawAngle -= DX_PI_F * 2.0f;
+	}
+	else if(yawAngle < -DX_PI_F)
+	{
+		yawAngle += DX_PI_F * 2.0f;
+	}
+	MV1SetRotationXYZ(targetModelHandle, VGet(0, yawAngle + DX_PI_F, 0)); // ターゲットモデルの回転を更新
 }

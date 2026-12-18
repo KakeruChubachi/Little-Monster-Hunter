@@ -25,6 +25,7 @@ public:
 	bool IsAttackActive() const { return attackState == TargetAttackState::Attacking && stateTime <= attackDuration; } // 攻撃判定が有効かどうかを取得する関数
 	void DrawHpBar();
 	void Reset();
+	void ApplyRotation(float deltaTime, VECTOR playerPos);
 private:
 	int targetModelHandle = -1; // ターゲットのモデルハンドル
 	VECTOR targetPos = VGet(0, 50, 100); // ターゲットの位置
@@ -40,6 +41,7 @@ private:
 	float attackStartTime = 1.0f; // 攻撃開始までの時間
 	float attackDuration = 0.1f; // 判定が有効な時間
 	float appearanceChangeTime = 0.5f; // 見た目の持続時間
+	float yawAngle = 0.0f; // ターゲットの回転角度
 	
 };
 

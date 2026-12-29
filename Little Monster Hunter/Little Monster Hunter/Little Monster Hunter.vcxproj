@@ -137,6 +137,7 @@
     <ClCompile Include="Target.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AnimData.h" />
     <ClInclude Include="GridLine.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Target.h" />

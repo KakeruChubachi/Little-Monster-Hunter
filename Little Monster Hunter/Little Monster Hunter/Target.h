@@ -1,5 +1,6 @@
 #pragma once
 #include "DxLib.h"
+#include"AnimData.h"
 
 enum class TargetAttackState
 {
@@ -47,6 +48,9 @@ private:
 	float appearanceChangeTime = 0.5f; // 見た目の持続時間
 	float yawAngle = 0.0f; // ターゲットの回転角度
 	COLOR_F targetColor; // ターゲットの色
-	
+	AnimData walkAnim;
+	AnimData LoadAnim(const char* path);
+	float walkTime = 0.0f;//歩行アニメの現在の時間
+	float walkAnimSpeed = 20.0f;//歩行アニメの再生速度
 };
 

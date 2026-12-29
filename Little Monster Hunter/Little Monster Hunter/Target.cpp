@@ -4,12 +4,15 @@
 Target::Target()
 {
 	targetModelHandle = MV1LoadModel("Resource/Mutant.mv1");
+	walkAnim = LoadAnim("Resource/Mutant Walking.mv1");
+	MV1SetAttachAnimBlendRate(targetModelHandle, walkAnim.attach, 1.0f);
 	targetColor = MV1GetMaterialDifColor(targetModelHandle, 0);
 }
 
 Target::~Target()
 {
 	MV1DeleteModel(targetModelHandle);
+	MV1DeleteModel(walkAnim.handle);
 }
 
 void Target::Draw(bool attack)
@@ -39,7 +42,7 @@ void Target::Draw(bool attack)
 	}
 	MV1SetMaterialDifColor(targetModelHandle, 0, currentColor); // モデルの色を更新
 	MV1DrawModel(targetModelHandle);
-	DrawCapsule3D(GetCapsuleTopPos(), GetCapsuleBottomPos(), capsuleRadius, 16, GetColor(0, 255, 255), GetColor(255, 255, 255), FALSE);
+	//DrawCapsule3D(GetCapsuleTopPos(), GetCapsuleBottomPos(), capsuleRadius, 16, GetColor(0, 255, 255), GetColor(255, 255, 255), FALSE);
 }
 
 void Target::DrawHpBar()
@@ -58,6 +61,11 @@ void Target::Update(float deltaTime, VECTOR playerPos)
 	{
 	case TargetAttackState::Moving:
 	{
+		walkTime += walkAnimSpeed * deltaTime;
+		if (walkTime > walkAnim.totalTime)
+		{
+			walkTime = 0.0f;
+		}
 		moveDirection = VSub(playerPos, targetPos); // プレイヤーの位置に向かう方向を計算
 		moveDirection.y = 0; // y方向の移動を無効化
 		float distance = VSize(moveDirection); // プレイヤーとの距離を計算
@@ -97,6 +105,7 @@ void Target::Update(float deltaTime, VECTOR playerPos)
 
 		}
 	}
+	MV1SetAttachAnimTime(targetModelHandle, walkAnim.attach, walkTime);
 	ApplyRotation(deltaTime, playerPos); // ターゲットの回転を更新
 }
 
@@ -152,4 +161,14 @@ void Target::ApplyRotation(float deltaTime, VECTOR playerPos)
 		yawAngle += DX_PI_F * 2.0f;
 	}
 	MV1SetRotationXYZ(targetModelHandle, VGet(0, yawAngle + DX_PI_F, 0)); // ターゲットモデルの回転を更新
+}
+
+AnimData Target::LoadAnim(const char* path)
+{
+	AnimData data;
+	data.handle = MV1LoadModel(path);
+	data.attach = MV1AttachAnim(targetModelHandle, 0, data.handle);
+	data.totalTime = MV1GetAttachAnimTotalTime(targetModelHandle, data.attach);
+	MV1SetAttachAnimBlendRate(targetModelHandle, data.attach, 0.0f);
+	return data;
 }

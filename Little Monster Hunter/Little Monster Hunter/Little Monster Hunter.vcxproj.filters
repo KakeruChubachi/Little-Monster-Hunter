@@ -41,5 +41,8 @@
     <ClInclude Include="GridLine.h">
       <Filter>PlayScene\ヘッダー ファイル</Filter>
     </ClInclude>
+    <ClInclude Include="AnimData.h">
+      <Filter>PlayScene\ヘッダー ファイル</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

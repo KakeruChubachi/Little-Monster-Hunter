@@ -44,6 +44,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 	int screenWidth = 640;
 	const char* title = "Little Monster Hunter";
 	const char* pushButton = "Press Enter to Start";
+	const char* controls[] = { "移動：WASD","抜刀：R","納刀：F","攻撃：SPACE","回避：SHIFT" };
 
 	// メインループ
 	while (ProcessMessage() == 0)
@@ -124,13 +125,17 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		if (gameState == GameState::Title)
 		{
 			SetFontSize(48);
-			DrawString((screenWidth - GetDrawStringWidth(title, (int)strlen(title))) / 2, 30, title, GetColor(255, 255, 255));
+			DrawString((screenWidth - GetDrawStringWidth(title, (int)strlen(title))) / 2, 100, title, GetColor(255, 255, 255));
 			SetFontSize(24);
 			if (GetNowCount() % 1000 < 500)
 			{
-				DrawString((screenWidth - GetDrawStringWidth(pushButton, (int)strlen(pushButton))) / 2, 100, pushButton, GetColor(255, 255, 255));
+				DrawString((screenWidth - GetDrawStringWidth(pushButton, (int)strlen(pushButton))) / 2, 170, pushButton, GetColor(255, 255, 255));
 			}
 			SetFontSize(16);
+			for (int i = 0; i < sizeof(controls) / sizeof(controls[0]); i++)
+			{
+				DrawString(250, 300 + i * 20, controls[i], GetColor(255, 255, 255));
+			}
 		}
 		else
 		{

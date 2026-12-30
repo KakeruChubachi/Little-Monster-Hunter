@@ -117,9 +117,21 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		cameraPoint = playerPos;
 		cameraPos = VAdd(playerPos, offset);
 		ClearDrawScreen();
-		SetCameraPositionAndTarget_UpVecY(cameraPos,cameraPoint);
-		gridLine.Draw();
-		DrawFormatString(10, 10, GetColor(255, 255, 255), "Delta Time: %.6f seconds", deltaTime);
+		if (gameState == GameState::Title)
+		{
+			DrawString(325, 10, "Little Monster Hunter", GetColor(255, 255, 255));
+			DrawString(325, 30, "Press Enter to Start", GetColor(255, 255, 255));
+		}
+		else
+		{
+			SetCameraPositionAndTarget_UpVecY(cameraPos, cameraPoint);
+			gridLine.Draw();
+			DrawFormatString(10, 10, GetColor(255, 255, 255), "Delta Time: %.6f seconds", deltaTime);
+			target.Draw(attackHit);
+			target.TargetHpDraw();
+			player.Draw();
+			target.DrawHpBar();
+		}
 		if (gameState == GameState::Win)
 		{
 			DrawString(325, 10, "You Win", GetColor(255, 255, 0));//â©êF
@@ -128,15 +140,6 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		{
 			DrawString(325, 10, "You Lose", GetColor(255, 0, 0));
 		}
-		if(gameState == GameState::Title)
-		{
-			DrawString(325, 10, "Little Monster Hunter", GetColor(255, 255, 255));
-			DrawString(325, 30, "Press Enter to Start", GetColor(255, 255, 255));
-		}
-		target.Draw(attackHit);
-		target.TargetHpDraw();
-		player.Draw();
-		target.DrawHpBar();
 		ScreenFlip();
 		isBeforeHit = attackHit;
 		returnNotKeyPressed = !returnNowKeyPressed;

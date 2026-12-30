@@ -125,7 +125,11 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		{
 			SetFontSize(48);
 			DrawString((screenWidth - GetDrawStringWidth(title, (int)strlen(title))) / 2, 30, title, GetColor(255, 255, 255));
-			DrawString((screenWidth - GetDrawStringWidth(pushButton,(int)strlen(pushButton))) / 2, 80, pushButton, GetColor(255, 255, 255));
+			SetFontSize(24);
+			if (GetNowCount() % 1000 < 500)
+			{
+				DrawString((screenWidth - GetDrawStringWidth(pushButton, (int)strlen(pushButton))) / 2, 100, pushButton, GetColor(255, 255, 255));
+			}
 			SetFontSize(16);
 		}
 		else

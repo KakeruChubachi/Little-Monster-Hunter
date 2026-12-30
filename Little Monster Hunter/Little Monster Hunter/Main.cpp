@@ -3,6 +3,7 @@
 #include"Player.h"
 #include"Target.h"
 #include <math.h>
+#include<string.h>
 
 enum class GameState
 {
@@ -40,6 +41,9 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 	bool attackHit = false;
 	bool returnNotKeyPressed = true;
 	bool returnNowKeyPressed = false;
+	int screenWidth = 640;
+	const char* title = "Little Monster Hunter";
+	const char* pushButton = "Press Enter to Start";
 
 	// ÉÅÉCÉìÉãÅ[Év
 	while (ProcessMessage() == 0)
@@ -119,8 +123,10 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 		ClearDrawScreen();
 		if (gameState == GameState::Title)
 		{
-			DrawString(325, 10, "Little Monster Hunter", GetColor(255, 255, 255));
-			DrawString(325, 30, "Press Enter to Start", GetColor(255, 255, 255));
+			SetFontSize(48);
+			DrawString((screenWidth - GetDrawStringWidth(title, (int)strlen(title))) / 2, 30, title, GetColor(255, 255, 255));
+			DrawString((screenWidth - GetDrawStringWidth(pushButton,(int)strlen(pushButton))) / 2, 80, pushButton, GetColor(255, 255, 255));
+			SetFontSize(16);
 		}
 		else
 		{
